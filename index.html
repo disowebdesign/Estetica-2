@@ -1,208 +1,284 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Demo Web para Estética | DiSo Web Studio</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAB GLOW — Tecnología Estética de Precisión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <header>
-        <nav class="navbar">
-            <img src="logo.png" class="nav-logo" alt="Logo de la estética">
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
 
-            <button class="menu-toggle" aria-label="Abrir menú de navegación">
-                ☰
-            </button>
+  <!-- SCAN LINE global -->
+  <div class="scan-line" id="scanLine"></div>
 
-            <ul class="nav-links">
-                <li><a href="#sobre">Nosotras</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#opiniones">Opiniones</a></li>
-                <li><a href="#galeria">Galería</a></li>
-                <li><a href="#ubicacion">Ubicación</a></li>
-            </ul>
-        </nav>
-    </header>
+  <!-- WA -->
+  <a href="https://wa.me/525500000000" class="wa-btn" id="waBtn" target="_blank" aria-label="WhatsApp">
+    <div class="wa-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </div>
+    <span class="wa-text">Agendar</span>
+  </a>
 
-    <main>
-        <section id="hero">
-            <div class="hero-content">
-                <img src="logo.png" class="hero-logo" alt="Logo de la estética">
-                <p class="hero-subtitle">
-                    Belleza, cuidado y bienestar en un espacio diseñado para ti.
-                </p>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-lab">LAB</span><span class="logo-glow">GLOW</span>
+      </a>
+      <div class="nav-links">
+        <a href="#tecnologias" class="nl">Tecnologías</a>
+        <a href="#protocolos" class="nl">Protocolos</a>
+        <a href="#resultados" class="nl">Resultados</a>
+        <a href="#agendar" class="nl nl-cta">Agendar cita</a>
+      </div>
+      <button class="burger" id="burger"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mob-menu" id="mobMenu">
+    <a href="#tecnologias" class="mml">Tecnologías</a>
+    <a href="#protocolos" class="mml">Protocolos</a>
+    <a href="#resultados" class="mml">Resultados</a>
+    <a href="#agendar" class="mml">Agendar</a>
+  </div>
 
-                <p style="max-width:700px; margin:0 auto 18px auto; color:rgba(255,255,255,0.88); font-size:14px; line-height:1.7;">
-                    Este sitio es un ejemplo de diseño web para estéticas y estudios de belleza.
-                </p>
+  <main>
 
-                <div class="hero-actions">
-                    <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20una%20p%C3%A1gina%20web%20como%20este%20demo%20de%20est%C3%A9tica%20para%20mi%20negocio" class="whatsapp-btn hero-btn" target="_blank" rel="noopener noreferrer">
-                        Quiero una página como esta
-                    </a>
-
-                    <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20est%C3%A9tica" class="call-btn" target="_blank" rel="noopener noreferrer">
-                        Pedir información
-                    </a>
-                </div>
+    <!-- ══ HERO ══ -->
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div class="hg-left">
+          <div class="hero-badge fade-el" style="--d:.2s">
+            <span class="hb-dot"></span>
+            Sistema activo · Polanco CDMX
+          </div>
+          <h1 class="hero-title fade-el" style="--d:.5s">
+            Ciencia<br>al servicio<br>de <em>tu piel.</em>
+          </h1>
+          <p class="hero-desc fade-el" style="--d:.9s">
+            Protocolos clínicos de precisión.<br>
+            Tecnología láser de última generación.<br>
+            Resultados medibles desde la primera sesión.
+          </p>
+          <div class="hero-ctas fade-el" style="--d:1.1s">
+            <a href="#agendar" class="btn-lila">Diagnóstico gratuito</a>
+            <a href="#tecnologias" class="btn-outline-lila">Ver tecnologías →</a>
+          </div>
+          <div class="hero-metrics fade-el" style="--d:1.4s">
+            <div class="hm"><span class="hm-n">98%</span><span class="hm-l">Eficacia clínica</span></div>
+            <div class="hm-sep"></div>
+            <div class="hm"><span class="hm-n">12K+</span><span class="hm-l">Tratamientos</span></div>
+            <div class="hm-sep"></div>
+            <div class="hm"><span class="hm-n">8</span><span class="hm-l">Tecnologías activas</span></div>
+          </div>
+        </div>
+        <div class="hg-right fade-el" style="--d:.4s">
+          <div class="hero-img-wrap scan-trigger">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=900&q=85&auto=format&fit=crop" alt="LAB GLOW" class="hero-img">
+            <div class="scan-overlay"></div>
+            <div class="hero-img-tag">
+              <span class="hit-dot"></span>
+              <span>Láser activo</span>
             </div>
-        </section>
+          </div>
+          <!-- Decoration grid -->
+          <div class="hg-deco">
+            <div class="hg-cross c1"></div>
+            <div class="hg-cross c2"></div>
+            <div class="hg-num">SYS_01</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section id="sobre" class="reveal">
-            <h2>Sobre la estética</h2>
+    <!-- ══ BENTO TECNOLOGÍAS ══ -->
+    <section class="tec-sec" id="tecnologias">
+      <div class="sec-wrap">
+        <div class="sec-head reveal">
+          <div class="sys-tag">MÓDULO_01</div>
+          <h2 class="sec-title">Tecnologías</h2>
+          <p class="sec-desc">Dispositivos médicos certificados FDA/CE para resultados clínicamente comprobados.</p>
+        </div>
 
-            <div class="about-container">
-                <div class="about-image">
-                    <img src="image1.jpg" alt="Espacio de la estética" loading="lazy">
-                </div>
+        <div class="tec-bento">
 
-                <div class="about-content">
-                    <p class="about-text">
-                        En Bella Aura nos enfocamos en brindar servicios de belleza y cuidado personal
-                        con atención cercana, productos de calidad y resultados que te hagan sentir bien.
-                        Queremos que cada visita sea una experiencia cómoda, relajante y especial.
-                    </p>
-
-                    <ul class="about-list">
-                        <li>Atención personalizada</li>
-                        <li>Ambiente cómodo y relajante</li>
-                        <li>Productos profesionales</li>
-                        <li>Enfoque en bienestar y belleza</li>
-                    </ul>
-                </div>
+          <div class="tb tb-hero scan-trigger reveal">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=900&q=80&auto=format&fit=crop" alt="Láser Fraccionado" class="tb-img">
+            <div class="scan-overlay"></div>
+            <div class="tb-body">
+              <div class="tb-sys">TECH_01</div>
+              <h3 class="tb-name">Láser<br>Fraccionado CO₂</h3>
+              <p class="tb-desc">Remodelación cutánea profunda. Estimula colágeno, elimina manchas y cicatrices con precisión micrométrica.</p>
+              <div class="tb-specs">
+                <span class="tbs">Longitud: 10,600 nm</span>
+                <span class="tbs">Downtime: 5-7 días</span>
+              </div>
             </div>
-        </section>
+          </div>
 
-        <section id="servicios" class="reveal">
-            <h2>Nuestros servicios</h2>
-
-            <div class="services-container">
-                <div class="service-card">
-                    <div class="service-icon">💇‍♀️</div>
-                    <h3>Peinado</h3>
-                    <p>Estilos elegantes y personalizados para cualquier ocasión.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">✨</div>
-                    <h3>Faciales</h3>
-                    <p>Tratamientos para limpiar, hidratar y revitalizar tu piel.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">💄</div>
-                    <h3>Maquillaje</h3>
-                    <p>Looks profesionales para eventos, sesiones o días especiales.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🧖‍♀️</div>
-                    <h3>Cuidado personal</h3>
-                    <p>Servicios pensados para resaltar tu imagen y bienestar.</p>
-                </div>
+          <div class="tb scan-trigger reveal" style="--rd:.08s">
+            <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=600&q=80&auto=format&fit=crop" alt="HIFU" class="tb-img">
+            <div class="scan-overlay"></div>
+            <div class="tb-body tb-body-sm">
+              <div class="tb-sys">TECH_02</div>
+              <h3 class="tb-name-sm">HIFU Lifting</h3>
+              <div class="tb-specs"><span class="tbs">Sin cirugía</span></div>
             </div>
-        </section>
+          </div>
 
-        <section id="opiniones" class="reveal">
-            <h2>Opiniones de clientas</h2>
-
-            <div class="testimonial-grid">
-                <div class="testimonial-card">
-                    <p class="stars">★★★★★</p>
-                    <p>Excelente servicio, el lugar es hermoso y la atención fue increíble.</p>
-                    <span>— Mariana</span>
-                </div>
-
-                <div class="testimonial-card">
-                    <p class="stars">★★★★★</p>
-                    <p>Me encantó el resultado, se nota la calidad y el cuidado en cada detalle.</p>
-                    <span>— Andrea</span>
-                </div>
-
-                <div class="testimonial-card">
-                    <p class="stars">★★★★★</p>
-                    <p>Muy recomendable, salí feliz con mi tratamiento y con ganas de volver.</p>
-                    <span>— Daniela</span>
-                </div>
+          <div class="tb tb-plain reveal" style="--rd:.12s">
+            <div class="tb-plain-inner">
+              <div class="tb-sys">TECH_03</div>
+              <div class="tb-icon">◈</div>
+              <h3 class="tb-name-sm">Radiofrecuencia<br>Multipolar</h3>
+              <p class="tb-desc-sm">Tensión y rejuvenecimiento sin agujas. Resultados desde la 1.ª sesión.</p>
             </div>
-        </section>
+          </div>
 
-        <section id="galeria" class="reveal">
-            <h2>Galería</h2>
-
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="image1.jpg" alt="Servicio de estética" loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img src="image2.jpg" alt="Tratamiento de belleza" loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img src="image1.jpg" alt="Espacio de la estética" loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img src="image2.jpg" alt="Resultado de tratamiento" loading="lazy">
-                </div>
+          <div class="tb scan-trigger reveal" style="--rd:.1s">
+            <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80&auto=format&fit=crop" alt="IPL" class="tb-img">
+            <div class="scan-overlay"></div>
+            <div class="tb-body tb-body-sm">
+              <div class="tb-sys">TECH_04</div>
+              <h3 class="tb-name-sm">IPL Fotorrejuvenecimiento</h3>
+              <div class="tb-specs"><span class="tbs">Luz pulsada intensa</span></div>
             </div>
-        </section>
+          </div>
 
-        <section id="ubicacion" class="reveal">
-            <h2>Ubicación</h2>
-            <p>Av. Reforma 123, Ciudad de México</p>
-            <p>Lunes a Sábado · 10:00 AM – 7:00 PM</p>
+          <div class="tb tb-stat reveal" style="--rd:.16s">
+            <div class="tb-stat-n">4.9<span>★</span></div>
+            <div class="tb-stat-l">Rating promedio<br>de pacientes</div>
+          </div>
 
-            <div class="contact-buttons">
-                <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20una%20p%C3%A1gina%20web%20como%20este%20demo%20de%20est%C3%A9tica%20para%20mi%20negocio" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
-                    Quiero una página como esta
-                </a>
-
-                <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20est%C3%A9tica" class="call-btn" target="_blank" rel="noopener noreferrer">
-                    Pedir información
-                </a>
+          <div class="tb tb-plain tb-wide reveal" style="--rd:.2s">
+            <div class="tb-wide-inner">
+              <div>
+                <div class="tb-sys">TECH_05</div>
+                <h3 class="tb-name-sm">Criolipolisis<br>& Body Sculpt</h3>
+              </div>
+              <div class="tb-wide-right">
+                <p class="tb-desc-sm">Reducción de grasa localizada sin cirugía. Hasta 27% de reducción por sesión.</p>
+                <div class="tb-specs"><span class="tbs">Aprobado FDA</span><span class="tbs">0 downtime</span></div>
+              </div>
             </div>
+          </div>
 
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.123456789!2d-99.1677!3d19.4326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f8b123456789%3A0x123456789abcdef!2sMexico%20City!5e0!3m2!1ses!2smx!4v0000000000000"
-                width="100%"
-                height="300"
-                style="border: 0; border-radius: 10px;"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        <section id="final-cta" class="reveal">
-            <h2>¿Quieres una página así para tu estética?</h2>
-            <p>Te ayudamos a tener una web profesional, moderna y optimizada para atraer más clientas.</p>
+    <!-- ══ PROTOCOLOS ══ -->
+    <section class="proto-sec" id="protocolos">
+      <div class="sec-wrap">
+        <div class="sec-head reveal">
+          <div class="sys-tag">MÓDULO_02</div>
+          <h2 class="sec-title">Protocolos</h2>
+          <p class="sec-desc">Rutas de tratamiento diseñadas por médicos especialistas para cada objetivo.</p>
+        </div>
 
-            <div class="hero-actions">
-                <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20una%20p%C3%A1gina%20web%20como%20este%20demo%20de%20est%C3%A9tica%20para%20mi%20negocio" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
-                    Solicitar página
-                </a>
+        <div class="proto-tabs reveal">
+          <button class="ptab active" data-cat="facial">Facial</button>
+          <button class="ptab" data-cat="corporal">Corporal</button>
+          <button class="ptab" data-cat="capilar">Capilar</button>
+          <button class="ptab" data-cat="intimo">Íntimo</button>
+        </div>
 
-                <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20est%C3%A9tica" class="call-btn" target="_blank" rel="noopener noreferrer">
-                    Pedir información
-                </a>
+        <div class="proto-list" id="protoList"></div>
+      </div>
+    </section>
+
+    <!-- ══ RESULTADOS ══ -->
+    <section class="res-sec" id="resultados">
+      <div class="sec-wrap">
+        <div class="sec-head reveal">
+          <div class="sys-tag">MÓDULO_03</div>
+          <h2 class="sec-title">Resultados</h2>
+        </div>
+        <div class="res-grid">
+          <div class="rg reveal"><div class="rg-n">12,400+</div><div class="rg-l">Tratamientos realizados</div></div>
+          <div class="rg reveal" style="--rd:.08s"><div class="rg-n">98%</div><div class="rg-l">Tasa de satisfacción</div></div>
+          <div class="rg reveal" style="--rd:.16s"><div class="rg-n">8</div><div class="rg-l">Tecnologías certificadas</div></div>
+          <div class="rg reveal" style="--rd:.24s"><div class="rg-n">3x</div><div class="rg-l">Más colágeno post-láser</div></div>
+        </div>
+        <div class="before-after reveal" style="--rd:.1s">
+          <div class="ba-item scan-trigger">
+            <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=600&q=80&auto=format&fit=crop" alt="Antes/Después" class="ba-img">
+            <div class="scan-overlay"></div>
+            <div class="ba-label">Protocolo Láser · 4 sesiones</div>
+          </div>
+          <div class="ba-item scan-trigger" style="transition-delay:.1s">
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80&auto=format&fit=crop" alt="Antes/Después" class="ba-img">
+            <div class="scan-overlay"></div>
+            <div class="ba-label">HIFU Lifting · Sesión única</div>
+          </div>
+          <div class="ba-item scan-trigger" style="transition-delay:.2s">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80&auto=format&fit=crop" alt="Antes/Después" class="ba-img">
+            <div class="scan-overlay"></div>
+            <div class="ba-label">Criolipolisis · 2 sesiones</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ AGENDAR ══ -->
+    <section class="agenda-sec" id="agendar">
+      <div class="agenda-inner">
+        <div class="agenda-left reveal">
+          <div class="sys-tag">MÓDULO_04</div>
+          <h2 class="agenda-title">Diagnóstico<br><em>gratuito.</em></h2>
+          <p class="agenda-desc">Evaluación facial con IA + consulta con médico especialista. Sin costo, sin compromiso.</p>
+          <div class="agenda-info">
+            <div class="ai-row"><span class="ai-l">Ubicación</span><span class="ai-v">Masaryk 123, Polanco</span></div>
+            <div class="ai-row"><span class="ai-l">Horario</span><span class="ai-v">Lun – Sáb · 8:00 – 20:00</span></div>
+            <div class="ai-row"><span class="ai-l">WhatsApp</span><span class="ai-v">+52 55 0000 0000</span></div>
+          </div>
+        </div>
+        <div class="agenda-right reveal" style="--rd:.15s">
+          <div class="agenda-form-wrap">
+            <div class="afw-head">
+              <span class="afw-title">Solicitar diagnóstico</span>
+              <span class="sys-tag" style="margin:0">Gratis</span>
             </div>
-        </section>
-    </main>
+            <form id="agendaForm">
+              <div class="fg-row">
+                <div class="fg"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+                <div class="fg"><label>Teléfono</label><input type="tel" placeholder="+52 55 0000 0000"></div>
+              </div>
+              <div class="fg"><label>Tratamiento de interés</label>
+                <select>
+                  <option value="">Selecciona una tecnología</option>
+                  <option>Láser Fraccionado CO₂</option>
+                  <option>HIFU Lifting</option>
+                  <option>Radiofrecuencia Multipolar</option>
+                  <option>IPL Fotorrejuvenecimiento</option>
+                  <option>Criolipolisis</option>
+                  <option>Diagnóstico general</option>
+                </select>
+              </div>
+              <div class="fg"><label>Fecha preferida</label><input type="date"></div>
+              <button type="submit" class="btn-lila btn-lila-full">Confirmar diagnóstico →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2026 Demo de diseño web para estética · DiSo Web Studio</p>
-    </footer>
+  </main>
 
-    <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20una%20p%C3%A1gina%20web%20como%20este%20demo%20de%20est%C3%A9tica%20para%20mi%20negocio" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp">
-        💬
-    </a>
+  <footer class="footer">
+    <div class="footer-in">
+      <div class="footer-logo"><span class="logo-lab">LAB</span><span class="logo-glow">GLOW</span></div>
+      <div class="footer-links"><a href="#tecnologias">Tecnologías</a><a href="#protocolos">Protocolos</a><a href="#agendar">Agendar</a></div>
+      <div class="footer-copy">© 2026 LAB GLOW · Estética Médica de Precisión · CDMX</div>
+    </div>
+  </footer>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
